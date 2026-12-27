@@ -139,3 +139,16 @@ app/src/main/java/com/jason/discordcompressor/
   republished under a new Maven group ID on Maven Central. The `-full-gpl`
   variant bundles `libx264`, which the two-pass + psy-RD/AQ tuning above
   depends on (GPL-3.0; fine for this personal, non-distributed app).
+
+## License
+
+Copyright (C) 2026 Jason.
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option)
+any later version. See [LICENSE](LICENSE) for the full text.
+
+This project is GPL-3.0 (rather than a permissive license) because it
+bundles `ffmpeg-kit-full-gpl`, which itself includes GPL-licensed code
+(`libx264`) — a distributed combined work has to carry GPL-compatible terms.
