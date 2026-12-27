@@ -1,0 +1,33 @@
+# Normalize line endings for all text files; let git decide text vs binary
+# unless overridden below.
+* text=auto eol=lf
+
+# Gradle wrapper scripts must keep LF even on a Windows checkout — the
+# Unix one needs it to run under bash, and the generated wrapper jar is
+# fetched/verified against a known-good checksum either way.
+*.bat text eol=crlf
+gradlew text eol=lf
+
+# Kotlin/Java/Gradle sources
+*.kt text diff=kotlin
+*.kts text diff=kotlin
+*.java text diff=java
+
+# Android resources
+*.xml text
+*.pro text
+
+# Binary — do not diff/merge as text
+*.jar binary
+*.jks binary
+*.keystore binary
+*.apk binary
+*.aab binary
+*.png binary
+*.webp binary
+
+# Exclude generated/vendor-ish files from GitHub's language detection and
+# diff stats.
+gradle/wrapper/gradle-wrapper.jar -diff linguist-generated=true
+gradlew linguist-generated=true
+gradlew.bat linguist-generated=true
