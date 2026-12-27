@@ -1,6 +1,19 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
+}
+
+// Release signing reads from a properties file OUTSIDE this repo (~/Android/keystores/) —
+// the keystore and its passwords must never be committed. Debug builds and anyone building
+// this project without that file present are unaffected; only `assembleRelease`/`bundleRelease`
+// need it.
+val releaseKeystoreProperties = Properties().apply {
+    val propsFile = File(System.getProperty("user.home"), "Android/keystores/discord-compressor-keystore.properties")
+    if (propsFile.exists()) {
+        propsFile.inputStream().use { load(it) }
+    }
 }
 
 android {
@@ -15,6 +28,17 @@ android {
         versionName = "1.0"
     }
 
+    signingConfigs {
+        if (releaseKeystoreProperties.containsKey("storeFile")) {
+            create("release") {
+                storeFile = file(releaseKeystoreProperties.getProperty("storeFile"))
+                storePassword = releaseKeystoreProperties.getProperty("storePassword")
+                keyAlias = releaseKeystoreProperties.getProperty("keyAlias")
+                keyPassword = releaseKeystoreProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         debug {
             isMinifyEnabled = false
@@ -22,6 +46,9 @@ android {
         release {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            if (releaseKeystoreProperties.containsKey("storeFile")) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
